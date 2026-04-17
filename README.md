@@ -16,9 +16,9 @@ The content of this repository is part of the AI4Devs program by LIDR.co. You ca
 
 # Reverse string | ES
 
-Crea una **página web con lógica en javascript que invierta el orden de una cadena de texto**. 
+Crea una **página web con lógica en javascript que invierta el orden de una cadena de texto**.
 
-Ejemplo: si introduzco `AI4Devs` devuelve `sveD4IA`. 
+Ejemplo: si introduzco `AI4Devs` devuelve `sveD4IA`.
 
 Hazlo apoyado en el seed `index.html` y `script.js` que proporcionamos dentro de la carpeta template
 
@@ -28,4 +28,4 @@ Para entregar, haz una pull request que incluya una carpeta copiada de template,
 
 ¡Éxitos!
 
-El contenido de este repositorio es parte del programa AI4Devs de LIDR.co. Puedes encontrar toda la información en la página oficial [https://lidr.co/ia-devs](https://www.lidr.co/ia-devs)
+El contenido de este repositorio es parte del programa AI4Devs de LIDR.co. Puedes encontrar toda la información en la página oficial [https://lidr.co/ia-devs](https://www.lidr.co/ia-devs).-

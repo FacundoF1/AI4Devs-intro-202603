@@ -210,6 +210,26 @@
         border: 1px solid var(--border);
       }
 
+      .btn-primary:disabled {
+        background: var(--surface2);
+        color: var(--muted);
+        border: 1px solid var(--border);
+        opacity: 1;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .word-count {
+        font-size: 0.7rem;
+        color: var(--muted);
+        margin-top: 0.4rem;
+        min-height: 1rem;
+      }
+
+      .word-count.valid {
+        color: var(--green);
+      }
+
       /* ──────────────────────────────────────────────
        Sección de resultado
     ────────────────────────────────────────────── */
@@ -408,13 +428,20 @@
         id="inputText"
         placeholder="Escribí tu texto aquí..."
         spellcheck="false"
+        oninput="onInputChange()"
       >
 Hola, AI4Devs!</textarea
       >
+      <p class="word-count" id="wordCount"></p>
 
       <!-- Botones -->
       <div class="actions">
-        <button class="btn btn-primary" onclick="invertirCadena()">
+        <button
+          class="btn btn-primary"
+          id="btnInvertir"
+          onclick="invertirCadena()"
+          disabled
+        >
           ⇄ Invertir
         </button>
         <button class="btn btn-ghost" onclick="limpiar()">✕ Limpiar</button>
@@ -496,6 +523,22 @@ Hola, AI4Devs!</textarea
        Estado de la aplicación
     ──────────────────────────────────────────── */
       let metodoActual = 'array'; // 'array' | 'loop'
+
+      function contarPalabras(texto) {
+        return texto.trim() === '' ? 0 : texto.trim().split(/\s+/).length;
+      }
+
+      function onInputChange() {
+        const texto = document.getElementById('inputText').value;
+        const chars = texto.trim().length;
+        const btn = document.getElementById('btnInvertir');
+        const countEl = document.getElementById('wordCount');
+        const valido = chars >= 2;
+
+        btn.disabled = !valido;
+        countEl.textContent = `${chars} carácter${chars !== 1 ? 'es' : ''} — necesitás al menos 2 para invertir`;
+        countEl.className = 'word-count' + (valido ? ' valid' : '');
+      }
 
       /* ────────────────────────────────────────────
        Implementación 1: usando métodos de Array
@@ -618,6 +661,7 @@ Hola, AI4Devs!</textarea
        sobre el texto de ejemplo pre-cargado
     ──────────────────────────────────────────── */
       window.addEventListener('DOMContentLoaded', () => {
+        onInputChange();
         invertirCadena();
       });
     </script>
